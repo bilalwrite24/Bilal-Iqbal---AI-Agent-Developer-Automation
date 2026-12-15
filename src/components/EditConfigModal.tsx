@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, Save, RotateCcw, Link2, Instagram, Calendar, Phone, Mail, Check, AlertCircle } from 'lucide-react';
+import { X, Save, RotateCcw, Link2, Instagram, Calendar, Phone, Mail, Check } from 'lucide-react';
 
 interface EditConfigModalProps {
   isOpen: boolean;
@@ -40,7 +40,7 @@ export const EditConfigModal: React.FC<EditConfigModalProps> = ({
     setTimeout(() => {
       setSavedSuccess(false);
       onClose();
-    }, 1200);
+    }, 1000);
   };
 
   const handleReset = () => {
@@ -53,23 +53,24 @@ export const EditConfigModal: React.FC<EditConfigModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-150">
-      <div className="w-full max-w-lg rounded-3xl bg-slate-900 border border-slate-700 p-6 sm:p-8 shadow-2xl relative text-left">
-        
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#171717]/75 backdrop-blur-sm">
+      <div className="w-full max-w-lg rounded-3xl bg-[#F3F0E8] border-2 border-[#171717] editorial-shadow p-6 sm:p-8 relative text-left text-[#171717]">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-slate-800">
+        <div className="flex items-center justify-between pb-4 border-b border-[#171717]/15">
           <div>
-            <h3 className="text-xl font-bold text-white flex items-center gap-2">
-              <Link2 className="w-5 h-5 text-blue-400" />
-              <span>Edit Profile & Booking URLs</span>
+            <h3 className="font-display text-2xl font-extrabold uppercase text-[#171717] flex items-center gap-2">
+              <Link2 className="w-5 h-5 text-[#315CFF]" />
+              <span>Edit Profile &amp; Booking URLs</span>
             </h3>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-[#52504A] mt-0.5">
               Customize placeholder links (Instagram, Calendly) with your active URLs
             </p>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800"
+            className="p-1.5 text-[#52504A] hover:text-[#171717] rounded-lg hover:bg-[#EAE5D9] cursor-pointer"
+            aria-label="Close modal"
           >
             <X className="w-5 h-5" />
           </button>
@@ -77,11 +78,9 @@ export const EditConfigModal: React.FC<EditConfigModalProps> = ({
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-          
-          {/* Instagram URL */}
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1 flex items-center gap-1.5">
-              <Instagram className="w-3.5 h-3.5 text-pink-400" />
+            <label className="block text-xs font-bold text-[#171717] mb-1 flex items-center gap-1.5">
+              <Instagram className="w-3.5 h-3.5 text-[#FF665A]" />
               <span>Instagram Profile URL (Editable Placeholder)</span>
             </label>
             <input
@@ -89,17 +88,16 @@ export const EditConfigModal: React.FC<EditConfigModalProps> = ({
               value={formData.instagramUrl}
               onChange={(e) => setFormData({ ...formData, instagramUrl: e.target.value })}
               placeholder="https://instagram.com/yourhandle"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs sm:text-sm text-white focus:outline-none focus:border-blue-500"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#171717]/20 text-xs sm:text-sm text-[#171717] focus:outline-none focus:border-[#315CFF]"
             />
-            <p className="text-[11px] text-slate-500 mt-1">
+            <p className="text-[11px] text-[#52504A] mt-1">
               Replace with your actual Instagram handle URL when ready.
             </p>
           </div>
 
-          {/* Calendly Booking URL */}
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1 flex items-center gap-1.5">
-              <Calendar className="w-3.5 h-3.5 text-purple-400" />
+            <label className="block text-xs font-bold text-[#171717] mb-1 flex items-center gap-1.5">
+              <Calendar className="w-3.5 h-3.5 text-[#315CFF]" />
               <span>Calendly Booking URL</span>
             </label>
             <input
@@ -107,17 +105,16 @@ export const EditConfigModal: React.FC<EditConfigModalProps> = ({
               value={formData.calendlyUrl}
               onChange={(e) => setFormData({ ...formData, calendlyUrl: e.target.value })}
               placeholder="https://calendly.com/your-username/meeting"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs sm:text-sm text-white focus:outline-none focus:border-blue-500"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#171717]/20 text-xs sm:text-sm text-[#171717] focus:outline-none focus:border-[#315CFF]"
             />
-            <p className="text-[11px] text-slate-500 mt-1">
-              Powers all "Book Strategy Call" and "Meeting Booking" buttons.
+            <p className="text-[11px] text-[#52504A] mt-1">
+              Powers all &ldquo;Book Strategy Call&rdquo; and &ldquo;Book Call&rdquo; buttons.
             </p>
           </div>
 
-          {/* WhatsApp Direct Link */}
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1 flex items-center gap-1.5">
-              <Phone className="w-3.5 h-3.5 text-emerald-400" />
+            <label className="block text-xs font-bold text-[#171717] mb-1 flex items-center gap-1.5">
+              <Phone className="w-3.5 h-3.5 text-[#171717]" />
               <span>WhatsApp Direct Link (e.g. https://wa.me/923209635410)</span>
             </label>
             <input
@@ -125,14 +122,13 @@ export const EditConfigModal: React.FC<EditConfigModalProps> = ({
               value={formData.whatsappUrl}
               onChange={(e) => setFormData({ ...formData, whatsappUrl: e.target.value })}
               placeholder="https://wa.me/923209635410"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs sm:text-sm text-white focus:outline-none focus:border-blue-500"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#171717]/20 text-xs sm:text-sm text-[#171717] focus:outline-none focus:border-[#315CFF]"
             />
           </div>
 
-          {/* Direct Email */}
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1 flex items-center gap-1.5">
-              <Mail className="w-3.5 h-3.5 text-blue-400" />
+            <label className="block text-xs font-bold text-[#171717] mb-1 flex items-center gap-1.5">
+              <Mail className="w-3.5 h-3.5 text-[#315CFF]" />
               <span>Email Address</span>
             </label>
             <input
@@ -140,23 +136,22 @@ export const EditConfigModal: React.FC<EditConfigModalProps> = ({
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
               placeholder="bilalwrite24@gmail.com"
-              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs sm:text-sm text-white focus:outline-none focus:border-blue-500"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#171717]/20 text-xs sm:text-sm text-[#171717] focus:outline-none focus:border-[#315CFF]"
             />
           </div>
 
           {savedSuccess && (
-            <div className="p-3 rounded-xl bg-emerald-500/20 text-emerald-300 text-xs font-semibold flex items-center gap-2">
-              <Check className="w-4 h-4 text-emerald-400" />
+            <div className="p-3 rounded-xl bg-[#B8C8B0] border border-[#171717] text-[#171717] text-xs font-bold flex items-center gap-2">
+              <Check className="w-4 h-4 text-[#171717]" />
               <span>Settings updated successfully!</span>
             </div>
           )}
 
-          {/* Action buttons */}
-          <div className="pt-4 border-t border-slate-800 flex items-center justify-between">
+          <div className="pt-4 border-t border-[#171717]/15 flex items-center justify-between">
             <button
               type="button"
               onClick={handleReset}
-              className="px-3.5 py-2 text-xs font-medium text-slate-400 hover:text-white flex items-center gap-1.5 hover:bg-slate-800 rounded-lg transition-colors"
+              className="px-3.5 py-2 text-xs font-bold text-[#52504A] hover:text-[#171717] flex items-center gap-1.5 hover:bg-[#EAE5D9] rounded-lg transition-colors cursor-pointer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Defaults</span>
@@ -166,22 +161,20 @@ export const EditConfigModal: React.FC<EditConfigModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-xs font-semibold text-slate-300 hover:text-white rounded-lg hover:bg-slate-800"
+                className="px-4 py-2 text-xs font-bold text-[#52504A] hover:text-[#171717] rounded-lg hover:bg-[#EAE5D9] cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs shadow-md shadow-blue-600/30 flex items-center gap-1.5"
+                className="px-5 py-2 rounded-xl bg-[#315CFF] hover:bg-[#171717] text-white font-bold text-xs border border-[#171717] flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>Save Links</span>
               </button>
             </div>
           </div>
-
         </form>
-
       </div>
     </div>
   );

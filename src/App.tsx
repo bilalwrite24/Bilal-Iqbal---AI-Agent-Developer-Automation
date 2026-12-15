@@ -1,9 +1,12 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { INITIAL_PORTFOLIO_CONFIG } from './data/portfolioData';
-import { Navbar } from './components/Navbar';
+import { Navbar, ActiveRouteView } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { SkillsSection } from './components/SkillsSection';
+import { MarqueeSection } from './components/MarqueeSection';
+import { AboutSection } from './components/AboutSection';
+import { ServicesSection } from './components/ServicesSection';
 import { ProjectsSection } from './components/ProjectsSection';
+import { SkillsSection } from './components/SkillsSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { EducationSection } from './components/EducationSection';
 import { EarningCalculatorSection } from './components/EarningCalculatorSection';
@@ -11,11 +14,11 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { BilalChatbot } from './components/BilalChatbot';
 import { EditConfigModal } from './components/EditConfigModal';
+import { AcademyShell } from './components/academy/AcademyShell';
 
 const STORAGE_KEY = 'bilal_iqbal_portfolio_config_v1';
 
 export default function App() {
-  // Load editable config from localStorage or defaults
   const [personalConfig, setPersonalConfig] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -32,12 +35,55 @@ export default function App() {
     return INITIAL_PORTFOLIO_CONFIG.personal;
   });
 
+  const [activeView, setActiveView] = useState<ActiveRouteView>(() =>
+    window.location.hash === '#ml-academy' ? 'academy' : 'portfolio'
+  );
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [chatPrompt, setChatPrompt] = useState<string | null>(null);
   const [selectedTierForContact, setSelectedTierForContact] = useState<string>('AI Agent Development');
 
-  // Handle saving customized config
+  useEffect(() => {
+    const onHashChange = () => {
+      if (window.location.hash === '#ml-academy') {
+        setActiveView('academy');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (window.location.hash && window.location.hash !== '#ml-academy') {
+        setActiveView('portfolio');
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const handleNavigateView = useCallback((view: ActiveRouteView, sectionId?: string) => {
+    setActiveView(view);
+    if (view === 'academy') {
+      if (window.location.hash !== '#ml-academy') {
+        window.history.replaceState(null, '', '#ml-academy');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    if (window.location.hash === '#ml-academy') {
+      window.history.replaceState(null, '', sectionId ? `#${sectionId}` : '#home');
+    }
+
+    if (sectionId) {
+      window.setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
+
   const handleSaveConfig = (newConfig: {
     instagramUrl: string;
     calendlyUrl: string;
@@ -76,69 +122,75 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0F19] text-slate-100 flex flex-col font-sans selection:bg-blue-600 selection:text-white">
-      {/* Sticky Glass Navbar */}
+    <div className="min-h-screen bg-[#F3F0E8] text-[#171717] paper-grain flex flex-col font-sans selection:bg-[#315CFF] selection:text-[#F3F0E8] overflow-x-clip">
       <Navbar
+        activeView={activeView}
+        onNavigateView={handleNavigateView}
         onOpenEditModal={() => setIsEditModalOpen(true)}
         onOpenChat={() => setIsChatOpen(true)}
         whatsappUrl={personalConfig.whatsappUrl}
         calendlyUrl={personalConfig.calendlyUrl}
       />
 
-      {/* Main Sections */}
-      <main className="flex-1">
-        {/* Hero Section with Bilal Cutout */}
-        <Hero
-          personal={personalConfig}
-          stats={INITIAL_PORTFOLIO_CONFIG.stats}
-          onOpenChat={() => setIsChatOpen(true)}
-          onOpenEditModal={() => setIsEditModalOpen(true)}
-        />
+      {activeView === 'academy' ? (
+        <main className="flex-1">
+          <AcademyShell
+            onBackToPortfolio={() => handleNavigateView('portfolio', 'home')}
+            onAskChatbot={handleOpenChatWithPrompt}
+          />
+        </main>
+      ) : (
+        <main className="flex-1">
+          <Hero
+            personal={personalConfig}
+            stats={INITIAL_PORTFOLIO_CONFIG.stats}
+            onOpenChat={() => setIsChatOpen(true)}
+            onOpenEditModal={() => setIsEditModalOpen(true)}
+            onOpenAcademy={() => handleNavigateView('academy')}
+          />
 
-        {/* Core Skills (9 Skills) */}
-        <SkillsSection />
+          <MarqueeSection projects={INITIAL_PORTFOLIO_CONFIG.projects} />
 
-        {/* Featured Projects (5 Projects including Practical AI Lead Finder live) */}
-        <ProjectsSection
-          projects={INITIAL_PORTFOLIO_CONFIG.projects}
-          onOpenChatWithPrompt={handleOpenChatWithPrompt}
-        />
+          <AboutSection />
 
-        {/* Work Experience Track Record (IP Services, Bypassline, PropelMatch) */}
-        <ExperienceSection
-          experiences={INITIAL_PORTFOLIO_CONFIG.experiences}
-        />
+          <ServicesSection
+            services={INITIAL_PORTFOLIO_CONFIG.servicesList}
+            onSelectService={handleSelectTierForContact}
+          />
 
-        {/* Education & Mathematical Foundation */}
-        <EducationSection
-          education={INITIAL_PORTFOLIO_CONFIG.education}
-        />
+          <ProjectsSection
+            projects={INITIAL_PORTFOLIO_CONFIG.projects}
+            onOpenChatWithPrompt={handleOpenChatWithPrompt}
+          />
 
-        {/* Estimated Earning Section & Scope Calculator */}
-        <EarningCalculatorSection
-          servicePricing={INITIAL_PORTFOLIO_CONFIG.servicePricing}
-          earningScenarios={INITIAL_PORTFOLIO_CONFIG.earningScenarios}
-          calendlyUrl={personalConfig.calendlyUrl}
-          onSelectTierForContact={handleSelectTierForContact}
-        />
+          <SkillsSection />
 
-        {/* Contact Section with Functional Channels & Form */}
-        <ContactSection
-          personal={personalConfig}
-          selectedTier={selectedTierForContact}
-          onOpenEditModal={() => setIsEditModalOpen(true)}
-          onOpenChat={() => setIsChatOpen(true)}
-        />
-      </main>
+          <ExperienceSection experiences={INITIAL_PORTFOLIO_CONFIG.experiences} />
 
-      {/* Footer */}
+          <EducationSection education={INITIAL_PORTFOLIO_CONFIG.education} />
+
+          <EarningCalculatorSection
+            servicePricing={INITIAL_PORTFOLIO_CONFIG.servicePricing}
+            earningScenarios={INITIAL_PORTFOLIO_CONFIG.earningScenarios}
+            calendlyUrl={personalConfig.calendlyUrl}
+            onSelectTierForContact={handleSelectTierForContact}
+          />
+
+          <ContactSection
+            personal={personalConfig}
+            selectedTier={selectedTierForContact}
+            onOpenEditModal={() => setIsEditModalOpen(true)}
+            onOpenChat={() => setIsChatOpen(true)}
+          />
+        </main>
+      )}
+
       <Footer
         personal={personalConfig}
         onOpenEditModal={() => setIsEditModalOpen(true)}
         onOpenChat={() => setIsChatOpen(true)}
       />
 
-      {/* Floating Bilal AI Assistant Chatbot */}
       <BilalChatbot
         isOpen={isChatOpen}
         onToggle={() => setIsChatOpen(!isChatOpen)}
@@ -151,7 +203,6 @@ export default function App() {
         portraitImage={personalConfig.portraitImage}
       />
 
-      {/* Edit Config Modal (Instagram, Calendly, WhatsApp customizer) */}
       <EditConfigModal
         isOpen={isEditModalOpen}
         onClose={() => setIsEditModalOpen(false)}

@@ -91,6 +91,10 @@ ESTIMATED EARNING SCENARIOS:
 - $5,000+/month: Multiple enterprise autonomous agent deployments + monthly retainer contracts
 *(Note: These are illustrative earning potential scenarios, not Bilal's actual personal revenue).*
 
+MATH 461 MACHINE LEARNING ACADEMY (Built into Portfolio):
+- Covers all 19 mandatory topics: Foundations (1–8: Intro to ML, Math Foundations, Data Representation, Scikit-learn, Acquisition & Scraping, Wrangling, Feature Engineering, Validation), Supervised Learning (9–15: kNN, Naive Bayes, Linear Regression, Logistic Regression, SVM, Decision Trees, Random Forests), Unsupervised Learning (16–18: PCA, Manifold Learning MDS/Isomap/LLE, k-Means), and Face Detection Pipeline (19).
+- Features 5 Three.js 3D interactive labs, 10+ 2D visualizations, 8 step animations, 10 live parameter simulations, 5 working digital artifacts, 3 real open-source datasets (Palmer Penguins, California Housing, UCI SMS Spam), 32 graded assessment questions, and a 9-stage B2B Prospect Qualification Semester Project.
+
 CRITICAL INSTRUCTIONS FOR CONTACT & HIRING:
 - Whenever a visitor asks how to contact, message, reach out to, or hire Bilal Iqbal, you MUST accurately and clearly provide:
   - Email: bilalwrite24@gmail.com
@@ -108,6 +112,8 @@ function generatePortfolioAnswer(message: string): string {
 
   if (lower.includes('contact') || lower.includes('hire') || lower.includes('email') || lower.includes('whatsapp') || lower.includes('reach') || lower.includes('phone')) {
     fallbackText += `You can reach and hire Bilal Iqbal directly:\n\n- **Email**: bilalwrite24@gmail.com\n- **WhatsApp**: [+92 320 9635410](https://wa.me/923209635410)\n- **LinkedIn**: [bilal-iqbal-jutt](https://linkedin.com/in/bilal-iqbal-jutt)\n- **GitHub**: [bilalwrite24](https://github.com/bilalwrite24)\n\nBilal is currently available for new autonomous agent contracts and B2B growth projects!`;
+  } else if (lower.includes('academy') || lower.includes('math 461') || lower.includes('syllabus') || lower.includes('pca') || lower.includes('manifold') || lower.includes('svm') || lower.includes('kmeans') || lower.includes('k-means')) {
+    fallbackText += `Bilal's **MATH 461 Interactive Machine Learning Academy** includes all **19 mandatory syllabus topics** (Foundations 1–8, Supervised 9–15, Unsupervised 16–18 [PCA, Manifold Learning, k-Means], and Face Detection Pipeline 19), plus 5 interactive Three.js 3D laboratories, 5 working Digital Artifacts, and 32 graded questions.\n\nSelect **ML Academy** in the top navigation bar to experiment live.`;
   } else if (lower.includes('education') || lower.includes('degree') || lower.includes('university') || lower.includes('bzu') || lower.includes('math') || lower.includes('study') || lower.includes('academic')) {
     fallbackText += `Bilal Iqbal is currently pursuing an **MSc in Mathematics** at **Bahauddin Zakariya University (BZU), Multan, Pakistan**.\n\nHis mathematical background provides the analytical and algorithmic foundation for his autonomous AI agent architectures and quantitative ICP scoring models.`;
   } else if (lower.includes('top rated') || lower.includes('freelancer') || lower.includes('recognition') || lower.includes('badge') || lower.includes('award') || lower.includes('rating')) {
@@ -119,7 +125,7 @@ function generatePortfolioAnswer(message: string): string {
   } else if (lower.includes('project') || lower.includes('lead finder') || lower.includes('propelmatch')) {
     fallbackText += `Bilal has built multiple high-impact systems:\n\n1. **Practical AI Lead Finder** ([Live App](https://practical-ai-lead-finder.vercel.app/) | [GitHub](https://github.com/bilalwrite24/Ai-lead))\n2. **PropelMatch AI Agent** (Autonomous company discovery, ICP scoring & email drafting)\n3. **AI Lead Research Agent** (Deep prospect qualification)\n4. **AI Business Automation** (SaaS, IT, cybersecurity workflows)\n5. **SEO & Digital Marketing Portfolio**`;
   } else {
-    fallbackText += `Bilal Iqbal is a **Top Rated Freelancer**, **AI Agent Developer**, and **B2B Growth Specialist** with 4+ years of professional experience, 50+ freelance platform projects, and 100+ direct client projects.\n\nHe is currently pursuing an MSc in Mathematics at Bahauddin Zakariya University (BZU).\n\nTo connect or hire Bilal, message him on WhatsApp at **+92 320 9635410** or email **bilalwrite24@gmail.com**.`;
+    fallbackText += `Bilal Iqbal is a **Top Rated Freelancer**, **AI Agent Developer**, and **B2B Growth Specialist** with 4+ years of professional experience, 50+ freelance platform projects, and 100+ direct client projects.\n\nHe is currently pursuing an MSc in Mathematics at Bahauddin Zakariya University (BZU) and authored the interactive **MATH 461 ML Academy**.\n\nTo connect or hire Bilal, message him on WhatsApp at **+92 320 9635410** or email **bilalwrite24@gmail.com**.`;
   }
 
   return fallbackText;

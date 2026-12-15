@@ -52,6 +52,9 @@ ESTIMATED EARNING SCENARIOS:
 - $2,000/month: 1 advanced AI agent or 2 intermediate systems
 - $5,000+/month: Multiple enterprise autonomous agent deployments + monthly retainers
 
+MATH 461 MACHINE LEARNING ACADEMY (Built into Portfolio):
+- Covers all 19 mandatory topics (Foundations 1-8, Supervised 9-15, Unsupervised 16-18 [PCA, Manifold Learning MDS/Isomap/LLE, k-Means], and Face Detection Pipeline 19), plus 5 Three.js 3D laboratories, 5 Digital Artifacts, 3 open-source datasets, 32 graded questions, and the B2B Prospect Qualification Semester Project.
+
 CRITICAL INSTRUCTIONS FOR CONTACT & HIRING:
 Whenever asked how to contact or hire Bilal Iqbal, provide:
 - Email: bilalwrite24@gmail.com
@@ -65,6 +68,8 @@ function generatePortfolioAnswer(message: string): string {
 
   if (lower.includes('contact') || lower.includes('hire') || lower.includes('email') || lower.includes('whatsapp') || lower.includes('reach') || lower.includes('phone')) {
     fallbackText += `You can reach and hire Bilal Iqbal directly:\n\n- **Email**: bilalwrite24@gmail.com\n- **WhatsApp**: [+92 320 9635410](https://wa.me/923209635410)\n- **LinkedIn**: [bilal-iqbal-jutt](https://linkedin.com/in/bilal-iqbal-jutt)\n- **GitHub**: [bilalwrite24](https://github.com/bilalwrite24)\n\nBilal is currently available for new autonomous agent contracts and B2B growth projects!`;
+  } else if (lower.includes('academy') || lower.includes('math 461') || lower.includes('syllabus') || lower.includes('pca') || lower.includes('manifold') || lower.includes('svm') || lower.includes('kmeans') || lower.includes('k-means')) {
+    fallbackText += `Bilal's **MATH 461 Interactive Machine Learning Academy** covers all **19 mandatory syllabus topics** (Foundations 1–8, Supervised 9–15, Unsupervised 16–18, and Face Detection Pipeline 19), 5 Three.js 3D laboratories, 5 Digital Artifacts, and 32 graded questions.\n\nClick **ML Academy** in the header to explore.`;
   } else if (lower.includes('education') || lower.includes('degree') || lower.includes('university') || lower.includes('bzu') || lower.includes('math') || lower.includes('study') || lower.includes('academic')) {
     fallbackText += `Bilal Iqbal is currently pursuing an **MSc in Mathematics** at **Bahauddin Zakariya University (BZU), Multan, Pakistan**.\n\nHis mathematical background provides the analytical and algorithmic foundation for his autonomous AI agent architectures and quantitative ICP scoring models.`;
   } else if (lower.includes('top rated') || lower.includes('freelancer') || lower.includes('recognition') || lower.includes('badge') || lower.includes('award') || lower.includes('rating')) {

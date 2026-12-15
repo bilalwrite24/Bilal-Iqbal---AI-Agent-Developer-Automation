@@ -1,29 +1,25 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Bot, 
-  MessageSquare, 
-  Phone, 
-  Mail, 
-  Calendar, 
-  Settings2, 
-  Menu, 
-  X, 
-  ExternalLink,
-  Sparkles
-} from 'lucide-react';
+import { Bot, Calendar, Settings2, Menu, X, GraduationCap } from 'lucide-react';
+import { Magnetic } from './motion/MotionPrimitives';
+
+export type ActiveRouteView = 'portfolio' | 'academy';
 
 interface NavbarProps {
+  activeView: ActiveRouteView;
+  onNavigateView: (view: ActiveRouteView, sectionId?: string) => void;
   onOpenEditModal: () => void;
   onOpenChat: () => void;
   whatsappUrl: string;
   calendlyUrl: string;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ 
-  onOpenEditModal, 
-  onOpenChat, 
-  whatsappUrl, 
-  calendlyUrl 
+export const Navbar: React.FC<NavbarProps> = ({
+  activeView,
+  onNavigateView,
+  onOpenEditModal,
+  onOpenChat,
+  whatsappUrl,
+  calendlyUrl,
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -32,142 +28,152 @@ export const Navbar: React.FC<NavbarProps> = ({
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Services', href: '#pricing' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Education', href: '#education' },
-    { name: 'Earnings', href: '#pricing' },
-    { name: 'Contact', href: '#contact' },
+  const navItems: Array<{ label: string; view: ActiveRouteView; sectionId?: string }> = [
+    { label: 'Home', view: 'portfolio', sectionId: 'home' },
+    { label: 'About', view: 'portfolio', sectionId: 'about' },
+    { label: 'Skills', view: 'portfolio', sectionId: 'skills' },
+    { label: 'Projects', view: 'portfolio', sectionId: 'projects' },
+    { label: 'ML Academy', view: 'academy' },
+    { label: 'Contact', view: 'portfolio', sectionId: 'contact' },
   ];
 
+  const handleNavClick = (item: { label: string; view: ActiveRouteView; sectionId?: string }) => {
+    setMobileMenuOpen(false);
+    onNavigateView(item.view, item.sectionId);
+  };
+
   return (
-    <header 
+    <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        isScrolled 
-          ? 'bg-[#0B0F19]/90 backdrop-blur-md border-b border-slate-800/80 shadow-lg shadow-black/30 py-3' 
-          : 'bg-transparent py-5'
+        isScrolled
+          ? 'bg-[#F3F0E8]/94 backdrop-blur-md border-b border-[#171717]/15 py-2.5 shadow-sm'
+          : 'bg-[#F3F0E8]/82 backdrop-blur-sm border-b border-[#171717]/10 py-3.5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          
-          {/* Logo / Personal Brand */}
-          <a href="#" className="flex items-center gap-3 group">
-            <div className="relative">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 flex items-center justify-center font-bold text-white shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform">
-                BI
-              </div>
-              <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 border-2 border-[#0B0F19] rounded-full animate-pulse"></span>
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-bold text-lg text-white tracking-tight group-hover:text-blue-400 transition-colors">
-                  Bilal Iqbal
-                </span>
-                <span className="text-[10px] uppercase font-semibold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20 hidden sm:inline-flex items-center gap-1">
-                  <Sparkles className="w-2.5 h-2.5 text-blue-400" /> AI Agent Dev
-                </span>
-              </div>
-              <p className="text-xs text-slate-400 hidden sm:block">Automation & B2B Growth</p>
-            </div>
-          </a>
+        <div className="flex items-center justify-between gap-4">
+          {/* Zone 1: Editorial Logo Stamp */}
+          <button
+            type="button"
+            onClick={() => onNavigateView('portfolio', 'home')}
+            className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 group cursor-pointer"
+          >
+            <span className="w-9 h-9 rounded-lg bg-[#171717] text-[#F3F0E8] border border-[#171717] flex items-center justify-center font-display font-extrabold text-base tracking-wide group-hover:bg-[#315CFF] group-hover:border-[#315CFF] transition-colors">
+              BI
+            </span>
+            <span className="font-display font-extrabold text-xl uppercase tracking-tight text-[#171717] group-hover:text-[#315CFF] transition-colors">
+              Bilal Iqbal
+            </span>
+          </button>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="px-3 py-2 text-sm font-medium text-slate-300 hover:text-white hover:bg-slate-800/50 rounded-lg transition-colors"
-              >
-                {link.name}
-              </a>
-            ))}
+          {/* Zone 2: Clean Single-Line Editorial Navigation */}
+          <nav className="hidden lg:flex items-center gap-6" aria-label="Primary Navigation">
+            {navItems.map((item) => {
+              const isAcademyActive = item.view === 'academy' && activeView === 'academy';
+              return (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => handleNavClick(item)}
+                  className={`text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer flex items-center gap-1.5 pb-0.5 border-b-2 ${
+                    isAcademyActive
+                      ? 'text-[#315CFF] border-[#315CFF]'
+                      : 'text-[#171717]/80 border-transparent hover:text-[#171717] hover:border-[#FF665A]'
+                  }`}
+                >
+                  {item.view === 'academy' && (
+                    <GraduationCap className="w-3.5 h-3.5 text-[#315CFF]" />
+                  )}
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
           </nav>
 
-          {/* Action CTAs */}
-          <div className="hidden sm:flex items-center gap-2.5">
-            {/* Customize / Edit Links button */}
+          {/* Zone 3: Compact Editorial Actions */}
+          <div className="hidden sm:flex items-center gap-2 shrink-0">
             <button
+              type="button"
               onClick={onOpenEditModal}
-              title="Edit Profile Links (Calendly, Instagram, etc.)"
-              className="p-2 text-slate-400 hover:text-white hover:bg-slate-800/80 rounded-lg transition-colors border border-slate-800/60"
+              title="Edit Profile Links (Calendly, Instagram, WhatsApp)"
+              aria-label="Edit Profile Links"
+              className="p-2 text-[#171717]/75 hover:text-[#171717] hover:bg-[#EAE5D9] rounded-lg transition-colors border border-[#171717]/15 cursor-pointer"
             >
               <Settings2 className="w-4 h-4" />
             </button>
 
-            {/* AI Assistant Button */}
             <button
+              type="button"
               onClick={onOpenChat}
-              className="px-3 py-2 text-xs font-semibold rounded-lg bg-slate-800/80 hover:bg-slate-700/80 text-blue-300 border border-blue-500/30 flex items-center gap-1.5 transition-all hover:border-blue-400"
+              className="px-3 py-2 text-xs font-bold rounded-lg bg-white hover:bg-[#EAE5D9] text-[#171717] border border-[#171717]/20 flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <Bot className="w-3.5 h-3.5 text-blue-400" />
-              <span>AI Chatbot</span>
+              <Bot className="w-3.5 h-3.5 text-[#315CFF]" />
+              <span>AI Chat</span>
             </button>
 
-            {/* WhatsApp CTA */}
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-3.5 py-2 text-xs font-semibold rounded-lg bg-emerald-600/15 hover:bg-emerald-600/25 text-emerald-300 border border-emerald-500/30 flex items-center gap-1.5 transition-all"
-            >
-              <Phone className="w-3.5 h-3.5 text-emerald-400" />
-              <span className="hidden md:inline">WhatsApp</span>
-            </a>
-
-            {/* Calendly / Hire CTA */}
-            <a
-              href={calendlyUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2 text-xs font-semibold rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white shadow-md shadow-blue-600/25 transition-all flex items-center gap-1.5"
-            >
-              <Calendar className="w-3.5 h-3.5" />
-              <span>Book Strategy Call</span>
-            </a>
+            <Magnetic strength={0.16}>
+              <a
+                href={calendlyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 text-xs font-bold rounded-lg bg-[#315CFF] hover:bg-[#171717] text-white border border-[#171717] shadow-[2px_2px_0px_#171717] transition-all flex items-center gap-1.5 whitespace-nowrap shrink-0"
+              >
+                <Calendar className="w-3.5 h-3.5" />
+                <span>Book Call</span>
+              </a>
+            </Magnetic>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Controls */}
           <div className="flex items-center gap-2 lg:hidden">
             <button
-              onClick={onOpenChat}
-              className="p-2 text-blue-400 bg-blue-500/10 rounded-lg border border-blue-500/20"
-              title="Chat with Bilal AI"
+              type="button"
+              onClick={() => onNavigateView(activeView === 'academy' ? 'portfolio' : 'academy')}
+              className="px-2.5 py-1.5 text-xs font-bold rounded-lg bg-[#171717] text-[#F3F0E8] whitespace-nowrap cursor-pointer"
             >
-              <Bot className="w-5 h-5" />
+              {activeView === 'academy' ? 'Portfolio' : 'ML Academy'}
             </button>
             <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800"
-              aria-label="Toggle menu"
+              type="button"
+              onClick={onOpenChat}
+              className="p-2 text-[#171717] bg-white rounded-lg border border-[#171717]/20 cursor-pointer"
+              aria-label="Open Bilal AI Assistant"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              <Bot className="w-5 h-5 text-[#315CFF]" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="p-2 text-[#171717] hover:bg-[#EAE5D9] rounded-lg cursor-pointer"
+              aria-label="Toggle navigation menu"
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
 
         {/* Mobile Dropdown */}
         {mobileMenuOpen && (
-          <div className="lg:hidden mt-3 p-4 rounded-2xl bg-slate-900/95 border border-slate-800 shadow-xl backdrop-blur-xl animate-in fade-in slide-in-from-top duration-200">
-            <nav className="flex flex-col gap-1 pb-3 border-b border-slate-800">
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-3 py-2.5 text-sm font-medium text-slate-200 hover:text-white hover:bg-slate-800/80 rounded-lg"
+          <div className="lg:hidden mt-3 p-4 rounded-2xl bg-white border-2 border-[#171717] editorial-shadow-sm">
+            <nav className="flex flex-col gap-1 pb-3 border-b border-[#171717]/12">
+              {navItems.map((item) => (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => handleNavClick(item)}
+                  className={`px-3 py-2.5 text-sm font-semibold text-left rounded-lg transition-colors ${
+                    item.view === 'academy' && activeView === 'academy'
+                      ? 'bg-[#315CFF] text-white'
+                      : 'text-[#171717] hover:bg-[#F3F0E8]'
+                  }`}
                 >
-                  {link.name}
-                </a>
+                  {item.label}
+                </button>
               ))}
             </nav>
             <div className="pt-3 flex flex-col gap-2">
@@ -175,34 +181,33 @@ export const Navbar: React.FC<NavbarProps> = ({
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-2.5 px-3 text-xs font-semibold rounded-lg bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 flex items-center justify-center gap-2"
+                className="w-full py-2.5 px-3 text-xs font-bold rounded-lg bg-[#B8C8B0]/45 text-[#171717] border border-[#171717]/20 flex items-center justify-center gap-2"
               >
-                <Phone className="w-4 h-4 text-emerald-400" />
-                <span>Chat on WhatsApp (+92 320 9635410)</span>
+                <span>WhatsApp (+92 320 9635410)</span>
               </a>
               <a
                 href={calendlyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-2.5 px-3 text-xs font-semibold rounded-lg bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center gap-2"
+                className="w-full py-2.5 px-3 text-xs font-bold rounded-lg bg-[#315CFF] text-white border border-[#171717] flex items-center justify-center gap-2"
               >
                 <Calendar className="w-4 h-4" />
-                <span>Book Meeting (Calendly)</span>
+                <span>Book Strategy Call</span>
               </a>
               <button
+                type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
                   onOpenEditModal();
                 }}
-                className="w-full py-2 px-3 text-xs text-slate-400 hover:text-slate-200 flex items-center justify-center gap-1.5"
+                className="w-full py-2 px-3 text-xs text-[#52504A] hover:text-[#171717] flex items-center justify-center gap-1.5"
               >
                 <Settings2 className="w-3.5 h-3.5" />
-                <span>Edit Links & Socials</span>
+                <span>Edit Links &amp; Socials</span>
               </button>
             </div>
           </div>
         )}
-
       </div>
     </header>
   );
